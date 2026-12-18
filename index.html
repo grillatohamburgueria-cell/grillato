@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grillato Hamburgueria · Abrindo o cardápio</title>
+<style>
+  :root { --brasa:#ff6a1a; --fundo:#141110; --texto:#f4ece6; --suave:#a8988c; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--fundo); color:var(--texto); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; }
+  .marca { font-weight:800; font-size:28px; letter-spacing:.5px; }
+  .marca span { color:var(--brasa); }
+  .brasa { width:44px; height:44px; margin:22px auto; border-radius:50%;
+           border:4px solid #3a2c24; border-top-color:var(--brasa); animation:gira .8s linear infinite; }
+  @keyframes gira { to { transform:rotate(360deg); } }
+  .msg { color:var(--suave); }
+  a.botao { display:inline-block; margin-top:18px; padding:12px 22px; border-radius:999px;
+            background:var(--brasa); color:#1a0d05; font-weight:700; text-decoration:none; }
+  footer { position:fixed; bottom:10px; left:0; right:0; font-size:11px; color:var(--suave); padding:0 16px; }
+  footer a { color:var(--suave); }
+  @media (prefers-reduced-motion: reduce) { .brasa { animation:none; } }
+</style>
+</head>
+<body>
+  <div class="marca">GRILLATO <span>●</span></div>
+  <div class="brasa" aria-hidden="true"></div>
+  <p class="msg">Abrindo o cardápio…</p>
+  <a class="botao" id="ir" href="https://pedido.anota.ai/loja/grillato-hamburgueria">Ver cardápio</a>
+  <noscript><p class="msg" style="margin-top:12px">Toque no botão acima para abrir o cardápio.</p></noscript>
+
+  <footer>
+    Contamos visitas de forma anônima (canal e horário), sem nome nem telefone.
+    <a href="privacidade.html">Privacidade</a>
+  </footer>
+
+<script>
+(function () {
+  // ===== CONFIGURAÇÃO =====
+  var CARDAPIO = "https://pedido.anota.ai/loja/grillato-hamburgueria"; // link oficial do Anota AI
+  var COLETOR  = "";   // URL do coletor (Apps Script /exec ou https://seu-dominio/visita). Vazio = só redireciona.
+  var ESPERA_MAX_MS = 600; // tempo máximo esperando o registro antes de seguir para o cardápio
+  // Origens aceitas. Qualquer outra vira "outro"; sem ?o= vira "direto".
+  var ORIGENS = ["insta","story","whats","status","embalagem","ifood","keeta","google","panfleto","indicacao","anuncio","qr"];
+  // =========================
+
+  var p = new URLSearchParams(location.search);
+  var limpa = function (v) { return (v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32); };
+  var o = limpa(p.get("o"));
+  var origem = !o ? "direto" : (ORIGENS.indexOf(o) >= 0 ? o : "outro");
+  var campanha = limpa(p.get("c")); // opcional: ?c=natal, ?c=combo2 etc.
+
+  // "já visitou antes neste aparelho?" — só um sim/não guardado no próprio aparelho, sem identificador.
+  var retorno = false;
+  try { retorno = localStorage.getItem("grillato_v") === "1"; localStorage.setItem("grillato_v", "1"); } catch (e) {}
+
+  var agora = new Date();
+  var visita = {
+    origem: origem,
+    campanha: campanha,
+    data: agora.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }),          // AAAA-MM-DD
+    hora: agora.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour12: false }).slice(0, 5),
+    dia_semana: agora.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "short" }),
+    aparelho: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "celular" : "computador",
+    retorno: retorno
+  };
+
+  var foi = false;
+  function seguir() {
+    if (foi) return; foi = true;
+    location.replace(CARDAPIO); // replace: o "voltar" do celular não cai de novo nesta página
+  }
+
+  if (COLETOR) {
+    var corpo = JSON.stringify(visita);
+    var ok = false;
+    try {
+      // text/plain evita pré-checagem de CORS (funciona com Apps Script e com servidor próprio)
+      ok = navigator.sendBeacon && navigator.sendBeacon(COLETOR, new Blob([corpo], { type: "text/plain" }));
+    } catch (e) {}
+    if (!ok) {
+      try { fetch(COLETOR, { method: "POST", body: corpo, mode: "no-cors", keepalive: true }).finally(seguir); } catch (e) {}
+    }
+    setTimeout(seguir, ok ? 50 : ESPERA_MAX_MS);
+  } else {
+    seguir();
+  }
+})();
+</script>
+</body>
+</html>
