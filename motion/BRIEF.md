@@ -7,6 +7,7 @@ Todo agente lê este arquivo antes de começar. Se algo aqui conflitar com o ped
 - Público: maioria de Arapongas, mulheres de 25 a 34 anos.
 - Tom: direto, honesto e apetitoso. Nunca culpar o cliente por usar aplicativo.
 - Cores: preto/carvão `#141110`, laranja brasa `#ff6a1a`, branco quente `#f4ece6`, cinza de apoio `#a8988c`, cartão `#251f1c`.
+- Logo oficial: `motion/assets/logo_grillato_oficial.jpg` (fundo preto). Use sempre esta, só recortando as bordas pretas e escalando proporcionalmente (mistura "screen" sobre fundo escuro). Nunca redesenhe nem distorça. A logo antiga com anel de fogo não é mais usada.
 - Fonte: **Inter** (já instalada em `/usr/share/fonts/opentype/inter/`). Use Black, ExtraBold e Bold. Nunca troque de família e nunca use cursiva.
 
 ## Fatos confirmados (use só estes)
