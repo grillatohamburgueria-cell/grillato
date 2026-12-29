@@ -1,6 +1,6 @@
 # Grillato Motion — briefing único da equipe
 
-Todo agente lê este arquivo antes de começar. Se algo aqui conflitar com o pedido do Rodrigo, vale o pedido do Rodrigo.
+Todo agente de motion lê `/CONTEXTO.md` e depois este arquivo. Se algo aqui conflitar com o pedido do Rodrigo, vale o pedido do Rodrigo.
 
 ## Marca
 - Grillato Hamburgueria Artesanal · @grillato_ofc · delivery em Arapongas-PR.
@@ -10,24 +10,8 @@ Todo agente lê este arquivo antes de começar. Se algo aqui conflitar com o ped
 - Logo oficial: `motion/assets/logo_grillato_oficial.jpg` (fundo preto). Use sempre esta, só recortando as bordas pretas e escalando proporcionalmente (mistura "screen" sobre fundo escuro). Nunca redesenhe nem distorça. A logo antiga com anel de fogo não é mais usada.
 - Fonte: **Inter** (já instalada em `/usr/share/fonts/opentype/inter/`). Use Black, ExtraBold e Bold. Nunca troque de família e nunca use cursiva.
 
-## Fatos confirmados (use só estes)
-| Produto / fato | Valor |
-|---|---|
-| Smash Grillato Classico | R$ 29,90, com 100g de batata inclusa |
-| Grillato Tropical | R$ 26,90 no Anota Aí (no iFood é R$ 28,90). Inclui 100g de batata e é o item mais pedido |
-| Combo Grillato pra 2 | R$ 72,90 |
-| Grillato Supremo Duplo | R$ 42,90 |
-| Por conta da casa | batata, molhos e chocolate |
-| Cashback | 10% pedindo pelo Anota Aí ou pelo WhatsApp |
-| Horários | terça a quinta 18h30–22h · sexta e sábado 18h30–00h |
-
-**Proibido:**
-- "Classic Bacon R$ 26,90".
-- Inventar preço, ingrediente, desconto, prazo de entrega ou frete grátis.
-- Dizer que um preço vale no iFood ou na Keeta sem confirmação, porque o preço pode ser diferente por canal.
-- Associar o cashback a iFood ou Keeta.
-
-Se faltar um fato, **pare e pergunte ao Rodrigo** antes de escrever ou animar.
+## Fatos
+Os fatos ficam **somente** em `/CONTEXTO.md`: preços, cashback, horários e a proibição de cortesia (não existe batata, molho nem chocolate por conta da casa). Leia esse arquivo antes de qualquer roteiro ou arte. Este briefing traz apenas o padrão técnico de motion.
 
 ## Regras de estilo (sem cara de IA)
 1. **Fonte:** uma fonte pesada do início ao fim. Varie tamanho e peso, nunca a família.
@@ -41,19 +25,21 @@ Se faltar um fato, **pare e pergunte ao Rodrigo** antes de escrever ou animar.
 - Áreas seguras do Reels: texto entre y=220 e y=1600 e entre x=96 e x=984. Nada abaixo de y=1600, onde ficam a legenda e os botões do Instagram.
 - Margem mínima de 80 px entre qualquer texto e a borda.
 - Voz: ElevenLabs, voz "Paulo – Social media" (`o1OFbwdvCgUIEgO4HfqF`), modelo `eleven_multilingual_v2`, 1 geração por vez. A ferramenta devolve o tempo de cada palavra: use esses tempos. Valores falados por extenso no prompt ("quarenta e dois e noventa").
-- Montagem: Python + Pillow + FFmpeg (pipeline já aprovado em `motion/referencia/`). Remotion só se o Diretor aprovar a troca.
+- Montagem: Python + Pillow + FFmpeg (`motion/lib/`). Remotion, LottieFiles e motionmaxxing foram auditados em 29/12 (`entregas/2026-12-29-auditoria-repos-animacao/PARECER.md`) e não estão instalados.
 - Pasta de trabalho de cada vídeo: `motion/videos/<AAAA-MM-DD>-<tema>/`, com `roteiro.md`, `cenas.md`, `tempos.json`, `audio/`, `render.py`, `revisao.md`, `legenda.md` e o MP4 final. Os MP4 e os áudios ficam fora do git (`.gitignore`).
 
-## Referência aprovada
-O "Aviso de fim de ano – versão B" foi aprovado pelo Rodrigo. Os scripts estão em `motion/referencia/`:
-- produto no topo como resumo;
-- itens que se acumulam;
-- cartões de calendário que são riscados;
-- preço com um "pop" curto;
-- canais em pílulas;
-- botão de CTA branco.
-
-Esse é o padrão visual a seguir.
+## Padrão visual atual (desde 29/12/2026): motor editorial
+Use `motion/lib/editorial.py`. A versão B de 22/12 (`motion/referencia/`) fica só como histórico: ela usava pílulas, botão e gradiente, que a regra 10 do CONTEXTO agora proíbe.
+- **Fundo:** chapado `#0f0c0b`, com grão de filme leve. Sem gradiente.
+- **Cabeçalho de revista:** "GRILLATO · ARAPONGAS" + "Nº do ângulo" e um fio fino. O título do cabeçalho é neutro ("Cardápio Grillato"): nunca antecipa o tema.
+- **Texto:** grande, alinhado à esquerda. Listas em formato de ficha, com fios entre as linhas. CTA como linha sublinhada em laranja, nunca como botão ou pílula.
+- **Sincronia:** texto com várias palavras entra na **última** palavra falada que ele mostra. **Exceção (decisão do Diretor, 29/12):** um número lido como unidade (preço "R$ 26,90", "75", "R$ 7,29", "10%", "400g") entra na **primeira** palavra do número. Sem essa exceção, o preço passaria de 2 s e quebraria a regra do gancho.
+- **Troca de cena:** a cena seguinte começa exatamente na palavra do seu 1º elemento, sem tela vazia. O 1º frame do vídeo já mostra o 1º elemento (capa).
+- **Laranja:** só no preço e na palavra de virada. O sublinhado do CTA é branco.
+- **Canal do preço:** o rodapé diz "preços do Anota Aí e WhatsApp" (o preço do iFood e da Keeta não é confirmado).
+- **Pop:** o pop de preço e de virada cresce só para a direita (borda esquerda presa na margem).
+- **Áudio:** `motion/lib/audio_pipeline.py`.
+- **Modelos prontos:** `motion/videos/2026-12-29-*/render.py`.
 
 ## Regra final
 Nada é publicado sem aprovação explícita do Rodrigo. A equipe entrega arquivos, e ele decide.

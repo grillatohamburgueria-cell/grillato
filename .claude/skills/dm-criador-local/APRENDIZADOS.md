@@ -1,0 +1,5 @@
+# Aprendizados: dm-criador-local
+
+Cada execução acrescenta uma linha: data, o que aconteceu, o que fazer diferente.
+
+- 29/12/2026: primeira execução (Projeto 6, 4 criadores: @avaliandoarapongaseregiao, @oquetememarapongaseregiao, @gabriele.capoal, @lulinsoficial). O que deu errado: instagram.com não resolve na rede da sessão (ENOTFOUND) e a busca na web não indexa perfis pequenos de Arapongas. Resultado: nenhum dado de seguidores, views ou publi, e ranking todo provisório. O que quase deu errado: inventar o "algo real do perfil" a partir do nome do @. Não fiz isso: deixei um [GANCHO] obrigatório de até 150 caracteres, que o Rodrigo preenche com 1 post real. Fazer diferente: (1) antes de rodar, pedir ao Rodrigo os prints de cada perfil (seguidores, views dos 6 últimos Reels, bio, 1 post para o gancho) ou liberar instagram.com na rede; (2) usar sempre "mediana das views dos 6 últimos Reels ÷ R$ 72,90" e comparar com a régua daia (26,6 views/R$); (3) deixar o preço fora da DM para não parecer valor em dinheiro; (4) em perfil pessoal, condicionar o envio a confirmar que é de Arapongas, porque a entrega é só lá.

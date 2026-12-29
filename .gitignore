@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.mp4
+*.mp3
+*.wav
+*.raw
+# entregas (DMs, vitrine, pacotes) não vão para o repositório público sem o sim do Rodrigo
+entregas/
